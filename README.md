@@ -22,8 +22,12 @@ Pointe vers `https://photo.francoislaurent.com`, qui n'existe pas encore.
 
 ## Voir le site en local
 
-Ouvrir `index.html` dans un navigateur, ou :
+Le plus simple : double-cliquer sur `index.html` dans le dossier du site.
 
-    python3 -m http.server 8000
+Avec un petit serveur local (Windows, PowerShell), depuis le dossier du site :
 
-puis http://localhost:8000
+    cd C:\chemin\vers\francoislaurent.com
+    py -m http.server 8000
+
+puis ouvrir http://localhost:8000 (Ctrl+C pour arrêter).
+Sous Windows, `python3` ouvre le Microsoft Store : utiliser `py` (ou `python`).
