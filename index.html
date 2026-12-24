@@ -129,20 +129,5 @@ a{color:#f2efe9;text-decoration:none}a:hover{color:#ffffff}
     <a href="mailto:fl@francoislaurent.com" style="padding: 6px 12px; background: rgba(14,14,14,0.72); border-radius: 3px; font-size: 13px; color: #d8d2c8">fl@francoislaurent.com</a>
   </footer>
 </div>
-<script>
-/* Parallaxe 3D : chaque couche de circuits suit la souris (ou dérive doucement) selon sa profondeur */
-(function(){
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var L=[['lay-deep',6],['lay-mid',14],['lay-front',24]].map(function(a){return [document.getElementById(a[0]),a[1]]});
-  var tx=0,ty=0,cx=0,cy=0,souris=false,t0=performance.now();
-  addEventListener('pointermove',function(e){souris=true;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1});
-  function boucle(t){
-    if(!souris){var s=(t-t0)/1000;tx=Math.sin(s*0.23)*0.7;ty=Math.cos(s*0.17)*0.5}
-    cx+=(tx-cx)*0.06;cy+=(ty-cy)*0.06;
-    L.forEach(function(l){l[0].setAttribute('transform','translate('+(-cx*l[1]).toFixed(2)+' '+(-cy*l[1]*0.6).toFixed(2)+')')});
-    requestAnimationFrame(boucle)}
-  requestAnimationFrame(boucle);
-})();
-</script>
 </body>
 </html>
